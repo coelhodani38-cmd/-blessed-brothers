@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="Daniel Coelho, Ailan Coelho">
+<meta name="copyright" content="© Blessed Brothers · Organização: Daniel Coelho e Ailan Coelho">
+<meta name="description" content="Blessed Brothers Jiu-Jitsu · Aparecida de Goiânia · Treinos às segundas, quartas e sextas, 19:30.">
+<title>Blessed Brothers · Jiu-Jitsu</title>
+<!-- Blessed Brothers · Organização: Daniel Coelho · Ailan Coelho · Todos os direitos reservados -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0b0907">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Blessed Brothers">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="txt">
+    <div class="tag">Jiu-Jitsu · Aparecida de Goiânia</div>
+    <h1>Blessed<br><span>Brothers</span></h1>
+    <p>Aqui o tatame é uma família. Venha treinar com a gente, evoluir junto e fazer parte da irmandade.</p>
+    <a class="btn" href="#agendar">Agendar presença</a>
+    <a class="btn ghost" href="https://www.instagram.com/blessedbrothers1" target="_blank" rel="noopener">Instagram</a>
+  </div>
+  <img class="logo" alt="Logo Blessed Brothers Jiu-Jitsu" src="logo.jpg">
+</div></header>
+
+<div class="values"><div class="wrap"><span>Disciplina</span><span>Fé</span><span>Respeito</span><span>Irmandade</span><span>Propósito</span><span>Oss!</span></div></div>
+
+<section><div class="wrap">
+  <h2>Dias de treino</h2>
+  <p class="sub">Toda semana, sempre no mesmo horário.</p>
+  <div class="days">
+    <div class="day"><h3>Segunda</h3><div class="t">19:30</div><small>Treino da turma</small></div>
+    <div class="day"><h3>Quarta</h3><div class="t">19:30</div><small>Treino da turma</small></div>
+    <div class="day"><h3>Sexta</h3><div class="t">19:30</div><small>Treino da turma</small></div>
+  </div>
+</div></section>
+
+<section id="agendar" class="alt"><div class="wrap">
+  <h2>Agendar presença</h2>
+  <p class="sub">Escreva seu nome e confirme os dias em que você vai treinar.</p>
+  <input id="name" placeholder="Seu nome" maxlength="40" autocomplete="name">
+  <div id="list"></div>
+  <p class="note" id="note"></p>
+</div></section>
+
+<section><div class="wrap family">
+  <div>
+    <h2>Nossa família</h2>
+    <p>Adultos, jovens e crianças dividindo o mesmo tatame, cada um no seu ritmo. Seja bem-vindo ao Blessed Brothers.</p>
+  </div>
+  <img alt="Turma do Blessed Brothers reunida no tatame" src="foto-turma.jpg">
+</div></section>
+
+<section id="prof"><div class="wrap">
+  <h2>Painel do professor</h2>
+  <p class="sub">Esta área aparece só para os professores. Os alunos não veem nomes nem números.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b id="kNext">0</b><span>Confirmados no próximo treino</span></div>
+    <div class="kpi"><b id="kToday">0</b><span>Presenças hoje</span></div>
+  </div>
+
+  <div class="noprint">
+    <h3>Período</h3>
+    <div class="filters">
+      <select id="fYear" aria-label="Ano"></select>
+      <select id="fMonth" aria-label="Mês"></select>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b id="kPer">0</b><span>Presenças no período</span></div>
+      <div class="kpi"><b id="kDays">0</b><span>Treinos no período</span></div>
+      <div class="kpi"><b id="kAvg">0</b><span>Média por treino</span></div>
+      <div class="kpi"><b id="kMax">0</b><span>Maior público</span></div>
+    </div>
+    <h3>Resumo por mês</h3>
+    <div id="sum"></div>
+    <h3>Alunos mais presentes</h3>
+    <div id="rank"></div>
+    <h3>Histórico por dia</h3>
+    <div id="hist"></div>
+  </div>
+
+  <h3>QR Code do site</h3>
+  <div class="qrbox">
+    <div class="qr" id="qr"></div>
+    <div style="max-width:340px;opacity:.85">Imprima e cole no CT. O aluno aponta a câmera e já agenda.<br><br>
+      <button class="btn sm noprint" onclick="window.print()">Imprimir cartaz</button></div>
+  </div>
+</div></section>
+
+<footer>
+  <img alt="" src="logo.jpg">
+  <h3 style="font-size:1.4rem">Blessed Brothers</h3>
+  <p style="opacity:.8;margin:8px 0">Segunda · Quarta · Sexta às 19:30<br>Aparecida de Goiânia - GO</p>
+  <a href="https://www.instagram.com/blessedbrothers1" target="_blank" rel="noopener">@blessedbrothers1</a>
+  <div><a href="#" id="profLink" class="plink">Área do professor</a></div>
+  <div id="loginBox">
+    <input id="lemail" type="email" placeholder="E-mail do professor" autocomplete="username">
+    <input id="lpass" type="password" placeholder="Senha" autocomplete="current-password">
+    <button class="btn sm" id="loginBtn" type="button" style="margin-top:6px">Entrar</button>
+    <div id="lmsg"></div>
+  </div>
+  <div class="credit">© <span id="yr">2026</span> Blessed Brothers · Organização: Daniel Coelho · Ailan Coelho</div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
